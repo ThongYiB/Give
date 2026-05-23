@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ขอโทษน้าาา ดีกันเถอะ 🥺</title>
+    <style>
+        /* ==========================================================================
+           1. CSS - จัดแต่งหน้าจอและพื้นหลัง
+           ========================================================================== */
+        @import url('https://fonts.googleapis.com/css2?family=Kanit:wght@400;600&display=swap');
+
+        body {
+            margin: 0;
+            height: 100vh;
+            background: linear-gradient(135deg, #ffe6ea 0%, #fdf6f7 100%);
+            font-family: 'Kanit', sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+        }
+
+        /* หัวใจลอยเป็นฉากหลัง */
+        .bg-heart {
+            position: absolute;
+            bottom: -20px;
+            color: #ffb3c1;
+            font-size: 20px;
+            opacity: 0.5;
+            animation: floatUp var(--duration) linear infinite;
+            animation-delay: var(--delay);
+        }
+
+        @keyframes floatUp {
+            0% { transform: translateY(0) rotate(0deg); opacity: 0; }
+            10% { opacity: 0.6; }
+            90% { opacity: 0.6; }
+            100% { transform: translateY(-100vh) rotate(360deg); opacity: 0; }
+        }
+
+        /* ==========================================================================
+           2. CSS - การ์ดข้อความง้อแฟน
+           ========================================================================== */
+        .card {
+            background: white;
+            padding: 40px 30px;
+            border-radius: 20px;
+            box-shadow: 0 15px 35px rgba(255, 143, 171, 0.2);
+            text-align: center;
+            z-index: 10;
+            max-width: 90%;
+            width: 350px;
+            transition: transform 0.3s;
+        }
+
+        h1 {
+            color: #ff4d6d;
+            margin-top: 0;
+            font-size: 28px;
+        }
+
+        p {
+            color: #555;
+            font-size: 16px;
+            line-height: 1.6;
+            margin-bottom: 30px;
+        }
+
+        /* ==========================================================================
+           3. CSS - ปุ่มกด
+           ========================================================================== */
+        .button-container {
+            position: relative;
+            height: 50px;
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+        }
+
+        button {
+            padding: 12px 24px;
+            border: none;
+            border-radius: 25px;
+            font-family: 'Kanit', sans-serif;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+
+        #yesBtn {
+            background: #ff4d6d;
+            color: white;
+        }
+        #yesBtn:hover {
+            background: #e63956;
+            transform: scale(1.05);
+        }
+
+        #noBtn {
+            background: #e0e0e0;
+            color: #666;
+            position: relative; /* เตรียมพร้อมสำหรับการวิ่งหนี */
+        }
+
+        /* รูปภาพ GIF ตอนดีกันแล้ว */
+        #happyGif {
+            display: none;
+            width: 100%;
+            border-radius: 15px;
+            margin-top: 20px;
+        }
+
+    </style>
+</head>
+<body>
+
+    <div id="heartsContainer"></div>
+
+    <div class="card" id="mainCard">
+        <h1 id="titleText">ขอโทษน้าาา</h1>
+        <p id="messageText">
+            มาง้อ หายโกดนะ <br>
+            ให้อภัยตูนได้เเล้ว <br>
+            ตูนจะได้เล่นวาโรออก จะได้กลับมายิงคมกลับมายิ้ม
+        </p>
+        
+        <div class="button-container" id="btnContainer">
+            <button id="yesBtn">ดีกันนะ 💖</button>
+            <button id="noBtn">ไม่! ยังโกรธ 😤</button>
+        </div>
+
+        
+    </div>
+
+    <script>
+        // ==========================================================================
+        // 1. สร้างหัวใจลอยในฉากหลัง
+        // ==========================================================================
+        const heartsContainer = document.getElementById('heartsContainer');
+        const numHearts = 15;
+
+        for (let i = 0; i < numHearts; i++) {
+            const heart = document.createElement('div');
+            heart.classList.add('bg-heart');
+            heart.innerHTML = '❤';
+            
+            // สุ่มตำแหน่ง ขนาด และเวลา
+            heart.style.left = `${Math.random() * 100}vw`;
+            heart.style.fontSize = `${Math.random() * 15 + 10}px`;
+            heart.style.setProperty('--duration', `${Math.random() * 5 + 5}s`);
+            heart.style.setProperty('--delay', `${Math.random() * 5}s`);
+            
+            heartsContainer.appendChild(heart);
+        }
+
+        // ==========================================================================
+        // 2. ระบบปุ่มวิ่งหนี และปุ่มดีกัน
+        // ==========================================================================
+        const noBtn = document.getElementById('noBtn');
+        const yesBtn = document.getElementById('yesBtn');
+        const titleText = document.getElementById('titleText');
+        const messageText = document.getElementById('messageText');
+        const btnContainer = document.getElementById('btnContainer');
+        const happyGif = document.getElementById('happyGif');
+
+        // ฟังก์ชันให้ปุ่ม "ไม่" วิ่งหนีเมื่อเอาเมาส์ไปโดน หรือใช้นิ้วแตะ
+        function moveNoButton() {
+            // เปลี่ยนเป็น position fixed เพื่อให้วิ่งไปได้ทั่วหน้าจอ
+            noBtn.style.position = 'fixed';
+            
+            const maxX = window.innerWidth - noBtn.offsetWidth - 20;
+            const maxY = window.innerHeight - noBtn.offsetHeight - 20;
+            
+            const randomX = Math.max(10, Math.random() * maxX);
+            const randomY = Math.max(10, Math.random() * maxY);
+            
+            noBtn.style.left = `${randomX}px`;
+            noBtn.style.top = `${randomY}px`;
+        }
+
+        // รองรับทั้งเมาส์ (คอมพิวเตอร์) และการสัมผัส (มือถือ)
+        noBtn.addEventListener('mouseover', moveNoButton);
+        noBtn.addEventListener('touchstart', (e) => {
+            e.preventDefault(); // ป้องกันการกดติด
+            moveNoButton();
+        });
+
+        // เมื่อกดปุ่ม "ดีกันนะ"
+        yesBtn.addEventListener('click', () => {
+            titleText.innerHTML = "เย้! ดีใจสุดดดดด";
+            messageText.innerHTML = "ขงี้ตูนกลับมายิงวาโรคมละะะ 💖";
+            btnContainer.style.display = "none"; // ซ่อนปุ่มทั้งหมด
+            happyGif.style.display = "block"; // โชว์รูปกอดกัน
+            
+            // ทำให้หัวใจพื้นหลังเต้นเร็วขึ้นและเป็นสีเข้มขึ้น
+            const allHearts = document.querySelectorAll('.bg-heart');
+            allHearts.forEach(h => {
+                h.style.color = '#ff4d6d';
+                h.style.animationDuration = '3s';
+            });
+        });
+    </script>
+</body>
+</html>
